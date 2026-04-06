@@ -255,6 +255,184 @@ namespace MyStore.AlegraIntegration.Infrastructure.Persistence.Migrations
                     b.ToTable("PrintingTemplates", "alegra");
                 });
 
+            modelBuilder.Entity("MyStore.AlegraIntegration.Domain.Entities.Product", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("AlegraId")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<decimal>("AvailableQuantity")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<int>("CalculationScale")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(2000)
+                        .HasColumnType("nvarchar(2000)");
+
+                    b.Property<string>("ItemType")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<int>("ProductCategoryId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("ProductKey")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("Reference")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<string>("Type")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<decimal>("UnitCost")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AlegraId")
+                        .IsUnique();
+
+                    b.HasIndex("ProductCategoryId");
+
+                    b.HasIndex("Reference");
+
+                    b.ToTable("Products", "alegra");
+                });
+
+            modelBuilder.Entity("MyStore.AlegraIntegration.Domain.Entities.ProductCategory", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("AlegraId")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AlegraId")
+                        .IsUnique();
+
+                    b.ToTable("ProductCategories", "alegra");
+                });
+
+            modelBuilder.Entity("MyStore.AlegraIntegration.Domain.Entities.ProductPrice", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<bool>("IsEdited")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsMain")
+                        .HasColumnType("bit");
+
+                    b.Property<decimal>("Price")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<int>("PriceListId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("PriceType")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<int>("ProductId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PriceListId");
+
+                    b.HasIndex("ProductId", "PriceListId")
+                        .IsUnique();
+
+                    b.ToTable("ProductPrices", "alegra");
+                });
+
+            modelBuilder.Entity("MyStore.AlegraIntegration.Domain.Entities.ProductWarehouseStock", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<decimal>("AvailableQuantity")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal>("InitialQuantity")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal?>("MaxQuantity")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal?>("MinQuantity")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<int>("ProductId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("WarehouseId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("WarehouseId");
+
+                    b.HasIndex("ProductId", "WarehouseId")
+                        .IsUnique();
+
+                    b.ToTable("ProductWarehouseStocks", "alegra");
+                });
+
             modelBuilder.Entity("MyStore.AlegraIntegration.Domain.Entities.SalesInvoice", b =>
                 {
                     b.Property<int>("Id")
@@ -654,6 +832,55 @@ namespace MyStore.AlegraIntegration.Infrastructure.Persistence.Migrations
                     b.Navigation("IdentificationInfo");
                 });
 
+            modelBuilder.Entity("MyStore.AlegraIntegration.Domain.Entities.Product", b =>
+                {
+                    b.HasOne("MyStore.AlegraIntegration.Domain.Entities.ProductCategory", "ProductCategory")
+                        .WithMany("Products")
+                        .HasForeignKey("ProductCategoryId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("ProductCategory");
+                });
+
+            modelBuilder.Entity("MyStore.AlegraIntegration.Domain.Entities.ProductPrice", b =>
+                {
+                    b.HasOne("MyStore.AlegraIntegration.Domain.Entities.PriceList", "PriceList")
+                        .WithMany("ProductPrices")
+                        .HasForeignKey("PriceListId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("MyStore.AlegraIntegration.Domain.Entities.Product", "Product")
+                        .WithMany("ProductPrices")
+                        .HasForeignKey("ProductId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("PriceList");
+
+                    b.Navigation("Product");
+                });
+
+            modelBuilder.Entity("MyStore.AlegraIntegration.Domain.Entities.ProductWarehouseStock", b =>
+                {
+                    b.HasOne("MyStore.AlegraIntegration.Domain.Entities.Product", "Product")
+                        .WithMany("ProductWarehouseStocks")
+                        .HasForeignKey("ProductId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("MyStore.AlegraIntegration.Domain.Entities.Warehouse", "Warehouse")
+                        .WithMany("ProductWarehouseStocks")
+                        .HasForeignKey("WarehouseId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Product");
+
+                    b.Navigation("Warehouse");
+                });
+
             modelBuilder.Entity("MyStore.AlegraIntegration.Domain.Entities.SalesInvoice", b =>
                 {
                     b.HasOne("MyStore.AlegraIntegration.Domain.Entities.Client", "Client")
@@ -745,12 +972,26 @@ namespace MyStore.AlegraIntegration.Infrastructure.Persistence.Migrations
 
             modelBuilder.Entity("MyStore.AlegraIntegration.Domain.Entities.PriceList", b =>
                 {
+                    b.Navigation("ProductPrices");
+
                     b.Navigation("SalesInvoices");
                 });
 
             modelBuilder.Entity("MyStore.AlegraIntegration.Domain.Entities.PrintingTemplate", b =>
                 {
                     b.Navigation("SalesInvoices");
+                });
+
+            modelBuilder.Entity("MyStore.AlegraIntegration.Domain.Entities.Product", b =>
+                {
+                    b.Navigation("ProductPrices");
+
+                    b.Navigation("ProductWarehouseStocks");
+                });
+
+            modelBuilder.Entity("MyStore.AlegraIntegration.Domain.Entities.ProductCategory", b =>
+                {
+                    b.Navigation("Products");
                 });
 
             modelBuilder.Entity("MyStore.AlegraIntegration.Domain.Entities.SalesInvoice", b =>
@@ -772,6 +1013,8 @@ namespace MyStore.AlegraIntegration.Infrastructure.Persistence.Migrations
 
             modelBuilder.Entity("MyStore.AlegraIntegration.Domain.Entities.Warehouse", b =>
                 {
+                    b.Navigation("ProductWarehouseStocks");
+
                     b.Navigation("SalesInvoices");
                 });
 #pragma warning restore 612, 618

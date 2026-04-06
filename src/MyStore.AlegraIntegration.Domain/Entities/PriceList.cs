@@ -7,4 +7,5 @@ public class PriceList
     public string Name { get; set; } = null!;
 
     public ICollection<SalesInvoice> SalesInvoices { get; set; } = new List<SalesInvoice>();
+    public ICollection<ProductPrice> ProductPrices { get; set; } = new List<ProductPrice>();
 }
