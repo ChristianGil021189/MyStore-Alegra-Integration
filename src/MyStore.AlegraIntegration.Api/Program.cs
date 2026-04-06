@@ -1,41 +1,46 @@
+using Microsoft.EntityFrameworkCore;
+using MyStore.AlegraIntegration.Application.Interfaces.External.Alegra;
+using MyStore.AlegraIntegration.Application.Interfaces.Services;
+using MyStore.AlegraIntegration.Application.Services;
+using MyStore.AlegraIntegration.Application.Services.Invoices;
+using MyStore.AlegraIntegration.Infrastructure.ExternalServices.Alegra.Clients;
+using MyStore.AlegraIntegration.Infrastructure.ExternalServices.Alegra.Mappers;
+using MyStore.AlegraIntegration.Infrastructure.ExternalServices.Alegra.Options;
+using MyStore.AlegraIntegration.Infrastructure.ExternalServices.Alegra.Resolvers;
+using MyStore.AlegraIntegration.Infrastructure.ExternalServices.Alegra.Services;
+using MyStore.AlegraIntegration.Infrastructure.Persistence.Contexts;
+using MyStore.AlegraIntegration.Infrastructure.Persistence.Services;
+
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-builder.Services.AddOpenApi();
+builder.Services.AddControllers();
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
+
+builder.Services.Configure<AlegraOptions>(
+    builder.Configuration.GetSection(AlegraOptions.SectionName));
+
+builder.Services.AddDbContextFactory<AlegraIntegrationDbContext>(options =>
+    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+builder.Services.AddHttpClient<IAlegraApiClient, AlegraApiClient>();
+builder.Services.AddScoped<IAlegraInvoiceApiClient, AlegraInvoiceApiClient>();
+builder.Services.AddScoped<IInvoiceDomainMapper, InvoiceDomainMapper>();
+builder.Services.AddScoped<IInvoiceReferenceResolver, InvoiceReferenceResolver>();
+builder.Services.AddScoped<IInvoicePersistenceService, InvoicePersistenceService>();
+builder.Services.AddScoped<ISalesInvoiceSyncService, SalesInvoiceSyncService>();
+builder.Services.AddScoped<ISyncCheckpointService, SyncCheckpointService>();
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
-    app.MapOpenApi();
+    app.UseSwagger();
+    app.UseSwaggerUI();
 }
 
 app.UseHttpsRedirection();
 
-var summaries = new[]
-{
-    "Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching"
-};
-
-app.MapGet("/weatherforecast", () =>
-{
-    var forecast =  Enumerable.Range(1, 5).Select(index =>
-        new WeatherForecast
-        (
-            DateOnly.FromDateTime(DateTime.Now.AddDays(index)),
-            Random.Shared.Next(-20, 55),
-            summaries[Random.Shared.Next(summaries.Length)]
-        ))
-        .ToArray();
-    return forecast;
-})
-.WithName("GetWeatherForecast");
+app.MapControllers();
 
 app.Run();
-
-record WeatherForecast(DateOnly Date, int TemperatureC, string? Summary)
-{
-    public int TemperatureF => 32 + (int)(TemperatureC / 0.5556);
-}
