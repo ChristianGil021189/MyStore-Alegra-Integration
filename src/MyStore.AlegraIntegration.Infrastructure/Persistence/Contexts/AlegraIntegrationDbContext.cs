@@ -21,6 +21,10 @@ public class AlegraIntegrationDbContext : DbContext
     public DbSet<Station> Stations => Set<Station>();
     public DbSet<Seller> Sellers => Set<Seller>();
     public DbSet<PriceList> PriceLists => Set<PriceList>();
+    public DbSet<Product> Products => Set<Product>();
+    public DbSet<ProductCategory> ProductCategories => Set<ProductCategory>();
+    public DbSet<ProductPrice> ProductPrices => Set<ProductPrice>();
+    public DbSet<ProductWarehouseStock> ProductWarehouseStocks => Set<ProductWarehouseStock>();
     public DbSet<PrintingTemplate> PrintingTemplates => Set<PrintingTemplate>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)

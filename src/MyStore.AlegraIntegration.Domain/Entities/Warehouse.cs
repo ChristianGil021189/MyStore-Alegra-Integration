@@ -7,4 +7,5 @@ public class Warehouse
     public string Name { get; set; } = null!;
 
     public ICollection<SalesInvoice> SalesInvoices { get; set; } = new List<SalesInvoice>();
+    public ICollection<ProductWarehouseStock> ProductWarehouseStocks { get; set; } = new List<ProductWarehouseStock>();
 }

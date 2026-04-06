@@ -13,4 +13,5 @@ public sealed class AlegraOptions
 public sealed class AlegraEndpointsOptions
 {
     public string Invoices { get; set; } = string.Empty;
+    public string Items { get; set; } = null!;
 }

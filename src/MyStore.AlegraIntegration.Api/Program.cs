@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using MyStore.AlegraIntegration.Application.Interfaces.External.Alegra;
 using MyStore.AlegraIntegration.Application.Interfaces.Services;
+using MyStore.AlegraIntegration.Application.Interfaces.Services.Products;
 using MyStore.AlegraIntegration.Application.Services;
 using MyStore.AlegraIntegration.Application.Services.Invoices;
 using MyStore.AlegraIntegration.Infrastructure.ExternalServices.Alegra.Clients;
@@ -30,6 +31,11 @@ builder.Services.AddScoped<IInvoiceReferenceResolver, InvoiceReferenceResolver>(
 builder.Services.AddScoped<IInvoicePersistenceService, InvoicePersistenceService>();
 builder.Services.AddScoped<ISalesInvoiceSyncService, SalesInvoiceSyncService>();
 builder.Services.AddScoped<ISyncCheckpointService, SyncCheckpointService>();
+builder.Services.AddScoped<IAlegraProductApiClient, AlegraProductApiClient>();
+builder.Services.AddScoped<IProductReferenceResolver, ProductReferenceResolver>();
+builder.Services.AddScoped<IProductDomainMapper, ProductDomainMapper>();
+builder.Services.AddScoped<IProductPersistenceService, ProductPersistenceService>();
+builder.Services.AddScoped<IProductSyncService, ProductSyncService>();
 
 var app = builder.Build();
 
